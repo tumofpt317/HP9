@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f4c5c"/>
+      <stop offset="55%" stop-color="#2a9d8f"/>
+      <stop offset="100%" stop-color="#e9c46a"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d6f72"/>
+      <stop offset="100%" stop-color="#0b3948"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="290" fill="url(#sky)"/>
+  <circle cx="620" cy="110" r="46" fill="#ffd166" opacity="0.9"/>
+  <path d="M80 290 Q140 130 210 290 Z" fill="#16425b"/>
+  <path d="M180 290 Q260 95 340 290 Z" fill="#1b4965"/>
+  <path d="M430 290 Q500 120 575 290 Z" fill="#133c55"/>
+  <path d="M540 290 Q605 165 670 290 Z" fill="#1b4965"/>
+  <rect y="290" width="800" height="160" fill="url(#sea)"/>
+  <ellipse cx="620" cy="335" rx="70" ry="8" fill="#ffd166" opacity="0.35"/>
+  <path d="M320 335 L385 335 L372 350 L332 350 Z" fill="#5c3d2e"/>
+  <path d="M352 280 L352 335 L382 325 Z" fill="#e76f51"/>
+  <path d="M350 290 L350 335 L328 327 Z" fill="#f4a261"/>
+  <text x="32" y="420" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" opacity="0.9">Vịnh Hạ Long • Quảng Ninh</text>
+</svg>

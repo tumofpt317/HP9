@@ -1,0 +1,107 @@
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block title %}VietWander – Nhật Ký Hành Trình &amp; Cẩm Nang Du Lịch Việt Nam{% endblock %}
+
+{% block content %}
+<!-- Hero Banner Điểm đến tiêu điểm -->
+<section class="vw-hero-banner mb-4">
+    <div class="row g-0 align-items-center">
+        <div class="col-12 col-lg-7 p-4 p-md-5">
+            <span class="badge bg-warning text-dark mb-2">✦ Điểm Đến Tiêu Điểm Năm 2026</span>
+            <h1 class="display-6 fw-bold mb-3">{{ featured.title }}</h1>
+            <p class="opacity-90 mb-4">{{ featured.summary }}</p>
+            <div class="d-flex gap-2 flex-wrap">
+                <a href="/diem-den/{{ featured.slug }}/" class="btn btn-light fw-bold px-4">Khám phá hành trình →</a>
+                <a href="/lien-he/" class="btn btn-outline-light px-3">Tư vấn lịch trình</a>
+            </div>
+        </div>
+        <div class="col-12 col-lg-5">
+            <img src="{% static featured.image %}" alt="{{ featured.name }}" class="vw-hero-img">
+        </div>
+    </div>
+</section>
+
+<!-- Hệ thống lưới Bootstrap 12 cột: 8 cột danh sách Blog + 4 cột Sidebar -->
+<div class="row g-4">
+    <div class="col-12 col-lg-8">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <h4 class="fw-bold mb-0">📖 Bài Viết Hành Trình Mới Nhất</h4>
+            <div class="d-flex gap-1 flex-wrap">
+                <a href="/" class="btn btn-sm {% if not current_region %}btn-dark{% else %}btn-outline-secondary{% endif %}">Tất cả</a>
+                <a href="/?region=mien-bac" class="btn btn-sm {% if current_region == 'mien-bac' %}btn-dark{% else %}btn-outline-secondary{% endif %}">Miền Bắc</a>
+                <a href="/?region=mien-trung" class="btn btn-sm {% if current_region == 'mien-trung' %}btn-dark{% else %}btn-outline-secondary{% endif %}">Miền Trung</a>
+                <a href="/?region=mien-nam" class="btn btn-sm {% if current_region == 'mien-nam' %}btn-dark{% else %}btn-outline-secondary{% endif %}">Miền Nam</a>
+            </div>
+        </div>
+
+        {% if query %}
+        <div class="alert alert-info py-2">
+            Kết quả tìm kiếm cho từ khóa <strong>"{{ query }}"</strong> ({{ destinations|length }} bài viết) — <a href="/">Xóa bộ lọc</a>
+        </div>
+        {% endif %}
+
+        <div class="row g-4">
+            {% for d in destinations %}
+            <div class="col-12 col-md-6">
+                <article class="vw-post-card d-flex flex-column">
+                    <a href="/diem-den/{{ d.slug }}/">
+                        <img src="{% static d.image %}" alt="{{ d.name }}">
+                    </a>
+                    <div class="p-3 d-flex flex-column flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="vw-region-badge">{{ d.region }} • {{ d.province }}</span>
+                            <small class="text-muted">{{ d.published }}</small>
+                        </div>
+                        <h5 class="fw-bold">
+                            <a href="/diem-den/{{ d.slug }}/" class="text-dark text-decoration-none">{{ d.name }}</a>
+                        </h5>
+                        <p class="text-secondary small flex-grow-1">{{ d.summary }}</p>
+                        <div class="small text-teal fw-semibold text-success mb-2">⏱ {{ d.duration }} • 💰 {{ d.budget }}</div>
+                        <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                            <button type="button" class="btn btn-sm btn-outline-secondary js-like-btn">
+                                ❤️ <span class="like-count">24</span>
+                            </button>
+                            <a href="/diem-den/{{ d.slug }}/" class="btn btn-sm btn-outline-dark fw-semibold">Đọc tiếp →</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="alert alert-warning">Không tìm thấy điểm đến phù hợp với từ khóa của bạn.</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Cột phải Sidebar (4/12 cột) -->
+    <aside class="col-12 col-lg-4">
+        <div class="vw-widget">
+            <h5 class="fw-bold mb-2">🧭 Giới thiệu VietWander</h5>
+            <p class="small text-secondary mb-0">Chúng tôi ghi lại những cung đường đẹp nhất Việt Nam – từ biển đảo ngập nắng đến núi rừng sương phủ Tây Bắc, giúp bạn lên kế hoạch chuyến đi dễ dàng và trọn vẹn nhất.</p>
+        </div>
+
+        <div class="vw-widget">
+            <h5 class="fw-bold mb-3">🔥 Điểm Đến Yêu Thích</h5>
+            <ul class="list-group list-group-flush small">
+                {% for item in top_picks %}
+                <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                    <a href="/diem-den/{{ item.slug }}/" class="text-decoration-none fw-semibold text-dark">{{ item.name }}</a>
+                    <span class="badge bg-light text-secondary border">{{ item.province }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="vw-widget">
+            <h5 class="fw-bold mb-2">🎒 Mẹo Du Lịch An Toàn</h5>
+            <ul class="small text-secondary ps-3 mb-0">
+                <li class="mb-1">Kiểm tra dự báo thời tiết trước chuyến đi 3–5 ngày.</li>
+                <li class="mb-1">Đặt vé tàu/phòng lưu trú qua các website có chứng chỉ bảo mật <code>HTTPS</code>.</li>
+                <li>Tôn trọng văn hóa bản địa và giữ gìn vệ sinh môi trường tự nhiên.</li>
+            </ul>
+        </div>
+    </aside>
+</div>
+{% endblock %}

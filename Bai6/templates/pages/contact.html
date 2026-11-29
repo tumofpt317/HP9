@@ -1,0 +1,46 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Liên Hệ Ban Biên Tập | VietWander{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-12 col-lg-7">
+        <div class="bg-white p-4 rounded-4 shadow-sm border">
+            <h2 class="fw-bold mb-2">📬 Liên Hệ &amp; Gửi Góp Ý Hành Trình</h2>
+            <p class="text-secondary mb-4">Bạn muốn đóng góp bài viết du lịch hoặc cần tư vấn lịch trình tự túc? Hãy để lại lời nhắn bên dưới.</p>
+
+            <form method="get" action="/lien-he/">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Họ và tên</label>
+                    <input type="text" name="author" value="{{ author }}" class="form-control" placeholder="Nhập họ tên của bạn">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Email liên hệ</label>
+                    <input type="email" name="email" value="{{ email }}" class="form-control" placeholder="ban@email.com">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Nội dung tin nhắn</label>
+                    <textarea name="message" rows="4" class="form-control" placeholder="Chia sẻ câu hỏi hoặc cảm nhận chuyến đi...">{{ message }}</textarea>
+                </div>
+                <button type="submit" class="btn btn-dark px-4 fw-semibold">Gửi thông tin</button>
+            </form>
+
+            {% if message %}
+            <div class="alert alert-success mt-4 mb-0">
+                <strong>✅ Cảm ơn {{ author|default:"bạn" }} đã liên hệ!</strong>
+                <p class="mb-0 mt-1">{{ message }}</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-5">
+        <div class="vw-widget">
+            <h5 class="fw-bold mb-3">🏢 Văn Phòng VietWander</h5>
+            <p class="small text-secondary mb-2"><strong>Địa chỉ:</strong> Tầng 5, Tòa nhà TravelHub, Quận Hoàn Kiếm, Hà Nội</p>
+            <p class="small text-secondary mb-2"><strong>Email:</strong> hello@vietwander.vn</p>
+            <p class="small text-secondary mb-0"><strong>Giờ làm việc:</strong> 08:30 – 17:30 (Thứ Hai – Thứ Bảy)</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

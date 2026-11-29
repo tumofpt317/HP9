@@ -1,0 +1,24 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Trang chủ | VietWander{% endblock %}
+
+{% block content %}
+<div style="background:linear-gradient(125deg,#0f4c5c,#2a9d8f); color:#fff; padding:28px; border-radius:14px; margin-bottom:24px;">
+    <h1>🌏 Cổng Thông Tin &amp; Cẩm Nang Du Lịch VietWander</h1>
+    <p style="margin-top:6px; opacity:0.92;">Khám phá cảnh sắc thiên nhiên, di sản văn hóa và kinh nghiệm du lịch khắp Ba Miền Việt Nam.</p>
+</div>
+
+<div class="card-grid">
+    {% for d in destinations %}
+    <article class="dest-card">
+        <div class="meta">{{ d.region }} • {{ d.province }}</div>
+        <h3><a href="/diem-den/{{ d.slug }}/" style="color:#0f766e; text-decoration:none;">{{ d.name }}</a></h3>
+        <p style="font-size:14.5px; color:#334155; margin-bottom:10px;">{{ d.summary }}</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px;">
+            <span style="color:#64748b;">⏱ {{ d.duration }}</span>
+            <a href="/diem-den/{{ d.slug }}/" style="color:#0d9488; font-weight:700; text-decoration:none;">Xem chi tiết →</a>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% endblock %}

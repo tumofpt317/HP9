@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="pine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5e60ce"/>
+      <stop offset="60%" stop-color="#7400b8"/>
+      <stop offset="100%" stop-color="#f72585"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="270" fill="url(#pine)"/>
+  <circle cx="460" cy="95" r="34" fill="#ffd166" opacity="0.9"/>
+  <path d="M0 270 Q200 190 400 250 T600 230 L600 400 L0 400 Z" fill="#2d6a4f"/>
+  <polygon points="90,175 65,255 115,255" fill="#1b4332"/>
+  <polygon points="145,160 115,255 175,255" fill="#1b4332"/>
+  <polygon points="200,180 175,255 225,255" fill="#1b4332"/>
+  <rect y="295" width="600" height="105" fill="#1d3557"/>
+  <text x="24" y="376" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">Thành Phố Ngàn Hoa Đà Lạt • Lâm Đồng</text>
+</svg>

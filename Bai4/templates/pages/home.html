@@ -1,0 +1,19 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Trang chủ | VietWander{% endblock %}
+
+{% block content %}
+<h1>Khám Phá Vẻ Đẹp Việt Nam Cùng VietWander</h1>
+<p style="color:#475569; margin-top:6px;">Tổng hợp những hành trình trải nghiệm thiên nhiên, văn hóa và ẩm thực đặc sắc nhất dọc dải đất hình chữ S.</p>
+
+<div class="card-grid">
+    {% for d in destinations %}
+    <article class="dest-card">
+        <div class="meta">{{ d.region }} • {{ d.province }}</div>
+        <h3>{{ d.name }}</h3>
+        <p style="font-size:14.5px; color:#334155; margin-bottom:8px;">{{ d.summary }}</p>
+        <small style="color:#64748b;">⏱ {{ d.duration }} | 💰 {{ d.budget }}</small>
+    </article>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a5a40"/>
+      <stop offset="55%" stop-color="#a3b18a"/>
+      <stop offset="100%" stop-color="#dad7cd"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#mist)"/>
+  <path d="M0 240 L140 110 L290 230 L450 95 L600 220 L600 400 L0 400 Z" fill="#344e41"/>
+  <path d="M0 285 Q180 235 350 285 T600 265 L600 400 L0 400 Z" fill="#588157"/>
+  <ellipse cx="300" cy="245" rx="280" ry="22" fill="#ffffff" opacity="0.45"/>
+  <text x="24" y="376" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">Đỉnh Fansipan • Sa Pa, Lào Cai</text>
+</svg>

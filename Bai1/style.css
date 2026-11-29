@@ -1,0 +1,139 @@
+* {
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f4f7f9;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: #0f172a;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #0d9488;
+}
+
+.top-header {
+    background: linear-gradient(135deg, #0f4c5c, #0d9488);
+    padding: 16px 24px;
+}
+
+.header-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.logo:hover {
+    color: #ccfbf1;
+}
+
+.main-menu a {
+    color: rgba(255, 255, 255, 0.92);
+    margin-left: 20px;
+    font-size: 14.5px;
+    font-weight: 600;
+}
+
+.main-menu a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+section.featured-section {
+    width: 820px;
+    max-width: 94%;
+    margin: 30px auto;
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(15, 76, 92, 0.08);
+    overflow: hidden;
+}
+
+.hero-feature img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 14px;
+}
+
+.hero-feature h2 {
+    font-size: 24px;
+    line-height: 1.35;
+    margin-bottom: 10px;
+}
+
+.hero-feature p {
+    font-size: 15px;
+    color: #475569;
+}
+
+.hero-feature ul {
+    margin: 14px 0 24px;
+    padding-top: 12px;
+    border-top: 1px dashed #cbd5e1;
+    list-style: none;
+}
+
+.hero-feature ul li {
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.hero-feature ul li::before {
+    content: "• ";
+    color: #0d9488;
+    font-weight: bold;
+}
+
+article.sub-feature {
+    width: 32%;
+    float: left;
+    margin-right: 2%;
+}
+
+article.sub-feature.last {
+    margin-right: 0;
+}
+
+article.sub-feature img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+article.sub-feature p {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: #334155;
+}
+
+.site-footer {
+    text-align: center;
+    padding: 24px;
+    color: #64748b;
+    font-size: 14px;
+}

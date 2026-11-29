@@ -1,0 +1,21 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Liên hệ &amp; Chia sẻ cảm nhận | VietWander{% endblock %}
+
+{% block content %}
+<h1>📬 Liên Hệ &amp; Gửi Cảm Nhận Hành Trình</h1>
+<p style="color:#475569; margin:8px 0 18px;">Email: hello@vietwander.vn | Hotline tư vấn: 1900 6868</p>
+
+<form method="get" action="/lien-he/" style="display:flex; flex-direction:column; gap:12px; max-width:560px;">
+    <input type="text" name="author" value="{{ author }}" placeholder="Họ và tên của bạn" style="padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px;">
+    <textarea name="message" rows="3" placeholder="Chia sẻ cảm nhận chuyến đi hoặc câu hỏi tư vấn..." style="padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px;">{{ message }}</textarea>
+    <button type="submit" style="align-self:flex-start; background:#0d9488; color:#fff; border:none; padding:10px 20px; border-radius:8px; font-weight:700; cursor:pointer;">Gửi phản hồi</button>
+</form>
+
+{% if message %}
+<div style="margin-top:20px; padding:16px; background:#ecfdf5; border:1px solid #6ee7b7; border-radius:10px;">
+    <strong>Cảm ơn {{ author|default:"bạn" }} đã gửi phản hồi:</strong>
+    <p style="margin-top:6px;">{{ message }}</p>
+</div>
+{% endif %}
+{% endblock %}

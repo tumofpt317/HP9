@@ -1,0 +1,16 @@
+{% extends "pages/base.html" %}
+
+{% block title %}{{ dest.name }} | VietWander{% endblock %}
+
+{% block content %}
+<div class="meta">{{ dest.region }} • {{ dest.province }} • Đăng ngày {{ dest.published }} bởi {{ dest.author }}</div>
+<h1 style="color:#0f4c5c; margin-bottom:12px;">{{ dest.title }}</h1>
+<p style="font-weight:600; color:#334155; margin-bottom:14px;">{{ dest.summary }}</p>
+<p style="color:#475569; margin-bottom:20px;">{{ dest.content }}</p>
+
+<div style="background:#f0fdfa; border:1px solid #99f6e4; padding:16px; border-radius:10px; margin-bottom:24px;">
+    <strong>📌 Thông tin tham khảo:</strong> Thời lượng gợi ý: <strong>{{ dest.duration }}</strong> | Chi phí dự kiến: <strong>{{ dest.budget }}</strong>
+</div>
+
+<a href="/" style="color:#0d9488; font-weight:700; text-decoration:none;">← Quay lại danh sách điểm đến</a>
+{% endblock %}

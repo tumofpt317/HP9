@@ -1,0 +1,89 @@
+:root {
+    --vw-teal-dark: #0f4c5c;
+    --vw-teal: #0d9488;
+    --vw-sand: #f8fafc;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--vw-sand);
+    color: #1e293b;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.vw-navbar {
+    background: linear-gradient(135deg, #09323d 0%, #0f4c5c 60%, #0d9488 100%);
+}
+
+.vw-hero-banner {
+    background: linear-gradient(125deg, #0f4c5c 0%, #1d6f72 55%, #2a9d8f 100%);
+    color: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 14px 34px rgba(15, 76, 92, 0.15);
+}
+
+.vw-hero-img {
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    object-fit: cover;
+}
+
+.vw-post-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    height: 100%;
+}
+
+.vw-post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 32px rgba(15, 76, 92, 0.12);
+}
+
+.vw-post-card img {
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
+}
+
+.vw-region-badge {
+    display: inline-block;
+    background: #ccfbf1;
+    color: #115e59;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+}
+
+.vw-widget {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    margin-bottom: 22px;
+}
+
+.vw-footer {
+    background: #0f172a;
+    color: #cbd5e1;
+    margin-top: auto;
+    padding: 44px 0 28px;
+}
+
+.vw-footer a {
+    color: #94a3b8;
+    text-decoration: none;
+}
+
+.vw-footer a:hover {
+    color: #5eead4;
+}
