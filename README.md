@@ -10,6 +10,9 @@ Chuỗi 6 sản phẩm thực hành nối tiếp tuần tự xây dựng **Websi
 - `Bai4/` — Kế thừa giao diện `templates/pages/base.html` (`{% extends %}`, `{% block %}`) và kiểm thử chống XSS (`myhome/tests.py`).
 - `Bai5/` — Trang chi tiết `/diem-den/<slug>/` và cấu hình triển khai Cloud Server (`Procfile`, `requirements.txt`, `runtime.txt`, `ALLOWED_HOSTS`).
 - `Bai6/` — Hoàn thiện Blog Du lịch với `static/` (`STATIC_URL`, `STATICFILES_DIRS`, `{% load static %}`) và Bootstrap 5 Grid 12 cột.
+- `Tai-Lieu-Giang-Day/` — Bộ 6 file Word (`.docx`) giáo án 5E & cẩm nang giảng dạy code chi tiết dành cho **Giáo viên** (có hình ảnh minh họa trang web & hướng dẫn kiểm thử).
+- `Tai-Lieu-Hoc-Sinh/` — Bộ 6 file Word (`.docx`) tài liệu thực hành từng bước dành cho **Học sinh** (có hình ảnh sản phẩm mẫu, thử thách & hướng dẫn học sinh tự test).
+- `Tai-Lieu-Goc/` — Bộ tài liệu tham khảo gốc ban đầu.
 
 ## Yêu Cầu Môi Trường
 
