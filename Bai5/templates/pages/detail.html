@@ -5,11 +5,46 @@
 {% block content %}
 <div class="meta">{{ dest.region }} • {{ dest.province }} • Đăng ngày {{ dest.published }} bởi {{ dest.author }}</div>
 <h1 style="color:#0f4c5c; margin-bottom:12px;">{{ dest.title }}</h1>
-<p style="font-weight:600; color:#334155; margin-bottom:14px;">{{ dest.summary }}</p>
-<p style="color:#475569; margin-bottom:20px;">{{ dest.content }}</p>
+<p style="font-weight:600; color:#334155; margin-bottom:16px; font-size:17px;">{{ dest.summary }}</p>
 
-<div style="background:#f0fdfa; border:1px solid #99f6e4; padding:16px; border-radius:10px; margin-bottom:24px;">
-    <strong>📌 Thông tin tham khảo:</strong> Thời lượng gợi ý: <strong>{{ dest.duration }}</strong> | Chi phí dự kiến: <strong>{{ dest.budget }}</strong>
+<h2 style="color:#0f4c5c; font-size:20px; margin:20px 0 10px;">📖 Khám Phá Chi Tiết Hành Trình</h2>
+<div style="color:#475569; margin-bottom:20px;">{{ dest.content|linebreaks }}</div>
+
+<div style="background:#f0fdfa; border:1px solid #99f6e4; padding:16px; border-radius:10px; margin-bottom:22px; font-size:14.5px;">
+    <p style="margin-bottom:6px;"><strong>⏱ Thời lượng gợi ý:</strong> {{ dest.duration }} &nbsp;|&nbsp; <strong>💰 Chi phí dự kiến:</strong> {{ dest.budget }}</p>
+    <p style="margin-bottom:6px;"><strong>🌤 Thời điểm lý tưởng:</strong> {{ dest.best_time }}</p>
+    <p style="margin-bottom:0;"><strong>🚌 Hướng dẫn di chuyển:</strong> {{ dest.transport }}</p>
+</div>
+
+<h2 style="color:#0f4c5c; font-size:20px; margin:22px 0 10px;">✨ Điểm Nhấn Không Thể Bỏ Lỡ</h2>
+<ul style="padding-left:20px; color:#334155; margin-bottom:22px;">
+    {% for item in dest.highlights %}
+    <li style="margin-bottom:8px;">{{ item }}</li>
+    {% endfor %}
+</ul>
+
+<h2 style="color:#0f4c5c; font-size:20px; margin:22px 0 12px;">🗓️ Lịch Trình Gợi Ý ({{ dest.duration }})</h2>
+{% for step in dest.itinerary %}
+<div style="background:#f8fafc; border-left:4px solid #0d9488; padding:14px 16px; border-radius:8px; margin-bottom:12px;">
+    <div style="font-weight:700; color:#0f766e; margin-bottom:4px;">{{ step.day }}: {{ step.title }}</div>
+    <p style="color:#475569; font-size:14.5px; margin:0;">{{ step.detail }}</p>
+</div>
+{% endfor %}
+
+<h2 style="color:#0f4c5c; font-size:20px; margin:22px 0 10px;">🍜 Ẩm Thực Đặc Sản Nhất Định Phải Thử</h2>
+<ul style="padding-left:20px; color:#334155; margin-bottom:22px;">
+    {% for food in dest.specialties %}
+    <li style="margin-bottom:8px;"><strong>{{ food.name }}:</strong> {{ food.desc }}</li>
+    {% endfor %}
+</ul>
+
+<div style="background:#fffbeb; border:1px solid #fde68a; padding:16px; border-radius:10px; margin-bottom:24px;">
+    <div style="font-weight:700; color:#92400e; margin-bottom:8px;">🎒 Kinh Nghiệm &amp; Lưu Ý Cho Du Khách</div>
+    <ul style="padding-left:20px; color:#78350f; font-size:14.5px; margin:0;">
+        {% for tip in dest.tips %}
+        <li style="margin-bottom:6px;">{{ tip }}</li>
+        {% endfor %}
+    </ul>
 </div>
 
 <a href="/" style="color:#0d9488; font-weight:700; text-decoration:none;">← Quay lại danh sách điểm đến</a>

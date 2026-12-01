@@ -34,4 +34,4 @@ class VietWanderTests(SimpleTestCase):
 
     def test_static_files_configured_properly(self):
         self.assertIsNotNone(finders.find("css/bootstrap.css"))
-        self.assertIsNotNone(finders.find("images/halong.svg"))
+        self.assertIsNotNone(finders.find("images/halong.jpg"))
